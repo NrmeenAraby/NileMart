@@ -44,7 +44,8 @@
     <a th:href="@{/categories}">Categories</a>
     <a th:href="@{/brands}">Brands</a>
 </nav>
-<h1>Available Products</h1>
+<a th:href="@{/products/new}">Add Product</a>
+<h1>Products</h1>
 
 <table>
     <thead>
@@ -54,6 +55,7 @@
         <th>Price</th>
         <th>Stock</th>
         <th>Category</th>
+        <th>Brand</th>
     </tr>
     </thead>
 
@@ -63,7 +65,12 @@
         <td th:text="${product.name}"></td>
         <td th:text="${product.price}"></td>
         <td th:text="${product.inStock}"></td>
-        <td th:text="${product.category}"></td>
+        <td th:text="${categoryNames[product.category]}"></td>
+        <td>
+            <span th:if="${#strings.isEmpty(product.brandSlug)}">&#8212;</span>
+            <span th:unless="${#strings.isEmpty(product.brandSlug)}"
+                  th:text="${brandNames[product.brandSlug]}"></span>
+        </td>
     </tr>
     </tbody>
 </table>
