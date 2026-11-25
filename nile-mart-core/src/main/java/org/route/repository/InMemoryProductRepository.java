@@ -1,11 +1,14 @@
 package org.route.repository;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import org.route.model.Product;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -34,9 +37,25 @@ public class InMemoryProductRepository implements ProductRepository{
         store.put(p2.getSku(), p2);
     }
 
+
+    @Override
+    public List<Product> findAll() {
+        return new ArrayList<>(store.values());
+    }
+
     @Override
     public Optional<Product> findBySku(String sku) {
         return Optional.ofNullable(store.get(sku));
+    }
+
+    @Override
+    public void save(Product product) {
+        store.put(product.getSku(), product);
+    }
+
+    @PreDestroy
+    void printCatalogClosed(){
+        System.out.println("Catalog closed");
     }
 
 }

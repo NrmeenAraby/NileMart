@@ -3,6 +3,9 @@ package org.route;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import org.route.model.Product;
+import org.route.service.PricingService;
+import org.route.service.ProductService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
@@ -22,12 +25,12 @@ public class ShoppingCart {
     @Getter(AccessLevel.NONE)   // prevent lombok from creating a getter for this field
     private final Map<String,Integer> lines; // SKU, qty
     @Getter(AccessLevel.NONE)
-    private final  ProductService productService;
+    private final ProductService productService;
     @Getter(AccessLevel.NONE)
     private final PricingService pricingService;
     private final int maxQtyPerProduct;
 
-    public ShoppingCart(ProductService productService,PricingService pricingService, @Value("${store.max-quantity-per-product}") int maxQtyPerProduct) {
+    public ShoppingCart(ProductService productService, PricingService pricingService, @Value("${store.max-quantity-per-product}") int maxQtyPerProduct) {
         this.productService = productService;
         this.pricingService=pricingService;
         this.maxQtyPerProduct = maxQtyPerProduct;

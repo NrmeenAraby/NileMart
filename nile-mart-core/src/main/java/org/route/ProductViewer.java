@@ -3,6 +3,7 @@ package org.route;
 
 
 
+import org.route.model.Product;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
