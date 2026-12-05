@@ -1,15 +1,15 @@
 package org.route.nilemartspringboot.dto.cart;
 
-import lombok.Builder;
 import lombok.Data;
-import org.route.nilemartspringboot.dto.customer.CustomerResponse;
+import org.route.nilemartspringboot.dto.user.UserResponse;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
-@Builder
 public class CartResponse {
-    private String id;
-    private CustomerResponse customer;
+    private Integer id;
+    private UserResponse user;
     private List<CartItemResponse> cartItems;
+    private BigDecimal totalPrice;
 }
